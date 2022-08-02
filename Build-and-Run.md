@@ -3,8 +3,8 @@
 This little framework uses [SFML](https://www.sfml-dev.org/) as its foundation and it currently supports windows and macOS. 
 
 There are multiple projects, each one inside each folder:
-- [Blank Project](https://github.com/UbisoftToronto/HackersNest/tree/main/UbiGame_Blank): The most basic empty project 
-- [FlappBird Project](https://github.com/UbisoftToronto/HackersNest/tree/main/UbiGame_FlappBird): Flappy Bird lookalike example
+- [Blank Project](https://github.com/UbiTO-Campus/HackersNest/tree/main/UbiGame_Blank): The most basic empty project 
+- [FlappBird Project](https://github.com/UbiTO-Campus/HackersNest/tree/main/UbiGame_FlappBird): Flappy Bird lookalike example
 
 ## Windows
 
