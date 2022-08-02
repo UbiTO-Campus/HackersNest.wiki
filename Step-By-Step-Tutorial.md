@@ -88,7 +88,7 @@ void GameBoard::CreatePlayer()
 
 ### How does it work?
 
-The [render function](https://github.com/UbisoftToronto/UbiTO-Campus/blob/main/UbiGame_Blank/Source/GameEngine/EntitySystem/Components/RenderComponent.cpp#L30) is called every frame, in which it grabs the entity position and size, and draws a rectangle with **m_fillColor** (which can be set by `void SetFillColor(sf::Color fill) { m_fillColor = fill; }`). The render target provided as the function parameter is pointing to window, which in reality means - draw on the active window.
+The [render function](https://github.com/UbiTO-Campus/HackersNest/blob/main/UbiGame_Blank/Source/GameEngine/EntitySystem/Components/RenderComponent.cpp#L30) is called every frame, in which it grabs the entity position and size, and draws a rectangle with **m_fillColor** (which can be set by `void SetFillColor(sf::Color fill) { m_fillColor = fill; }`). The render target provided as the function parameter is pointing to window, which in reality means - draw on the active window.
 
 ```
 void GameBoard::CreatePlayer()
@@ -201,7 +201,7 @@ void GameBoard::CreatePlayer()
 }
 ```
 
-![Img2](https://raw.githubusercontent.com/wiki/UbisoftToronto/HackersNest/Resources/image2.gif)
+![Img2](https://raw.githubusercontent.com/wiki/UbiTO-Campus/HackersNest/Resources/image2.gif)
 
 ## Drawing Sprites
 
