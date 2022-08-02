@@ -78,7 +78,7 @@ void RenderComponent::Render(sf::RenderTarget* target)
 }
 ```
 
-![Base Primitives](https://raw.githubusercontent.com/wiki/UbisoftToronto/HackersNest/Resources/BasePrimitives.png)
+![Base Primitives](https://raw.githubusercontent.com/wiki/UbiTO-Campus/HackersNest/Resources/BasePrimitives.png)
 
 ### Sprite Rendering
 
@@ -133,11 +133,11 @@ static sf::Vector2f GetTextureTileSize(GameEngine::eTexture::type texture)
 ```
 Tile defines a single “sprite image” that renders on the screen
 
-![Sprite Sheet](https://raw.githubusercontent.com/wiki/UbisoftToronto/HackersNest/Resources/SpriteSheet.png)
+![Sprite Sheet](https://raw.githubusercontent.com/wiki/UbiTO-Campus/HackersNest/Resources/SpriteSheet.png)
 
 Player.Png – Full texture
 
-![Sprite Sheet](https://raw.githubusercontent.com/wiki/UbisoftToronto/HackersNest/Resources/Sprite.png)
+![Sprite Sheet](https://raw.githubusercontent.com/wiki/UbiTO-Campus/HackersNest/Resources/Sprite.png)
 
 Single tile from that texture.
 
@@ -178,12 +178,12 @@ And we control, which tile, by setting the m_tileIndex to what we want to show:
 ```
 entity->GetComponent< SpriteRenderComponent >().SetTileIndex(0,0)
 ```
-![Sprite Sheet](https://raw.githubusercontent.com/wiki/UbisoftToronto/HackersNest/Resources/Sprite.png)
+![Sprite Sheet](https://raw.githubusercontent.com/wiki/UbiTO-Campus/HackersNest/Resources/Sprite.png)
 
 ```
 entity->GetComponent< SpriteRenderComponent >().SetTileIndex(3,0)
 ```
-![Sprite Sheet](https://raw.githubusercontent.com/wiki/UbisoftToronto/HackersNest/Resources/Sprite2.png)
+![Sprite Sheet](https://raw.githubusercontent.com/wiki/UbiTO-Campus/HackersNest/Resources/Sprite2.png)
 
 ### Animation
 
@@ -207,7 +207,7 @@ Where SAnimationDefinition is a structure filled with: AnimationId to be used la
 
 We implemented a very basic AABB (Axis Aligned Bounding Box) collision system for you to build on. The AABB box is always aligned towards x/y axises on 2d space, which is less than ideal for complicated physics, but works well in simple examples and is very easy to implement.
 
-![Collision1](https://raw.githubusercontent.com/wiki/UbisoftToronto/HackersNest/Resources/Collision1.png)![Collision2](https://raw.githubusercontent.com/wiki/UbisoftToronto/HackersNest/Resources/Collision2.png)
+![Collision1](https://raw.githubusercontent.com/wiki/UbiTO-Campus/HackersNest/Resources/Collision1.png)![Collision2](https://raw.githubusercontent.com/wiki/UbiTO-Campus/HackersNest/Resources/Collision2.png)
 
 The box and the _Entity_ ability to collide is implemented in CollidableComponent. 
 Every entity with that _Component_ is gathered in CollisionManager and used for further collision handling.
