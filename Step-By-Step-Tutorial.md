@@ -5,12 +5,12 @@ Windows only code examples from this step by step guide can be found [here](http
 
 # Index 
 
-- [Structure](https://github.com/UbisoftToronto/HackersNest/wiki/Step-By-Step-Tutorial#ubigame-structure)
-- [First Entity](https://github.com/UbisoftToronto/HackersNest/wiki/Step-By-Step-Tutorial#first-entity)
-- [First component](https://github.com/UbisoftToronto/HackersNest/wiki/Step-By-Step-Tutorial#first-component)
-- [Input and movement](https://github.com/UbisoftToronto/HackersNest/wiki/Step-By-Step-Tutorial#input-and-movement)
-- [Drawing Sprites](https://github.com/UbisoftToronto/HackersNest/wiki/Step-By-Step-Tutorial#drawing-sprites)
-- [Tiled Textures](https://github.com/UbisoftToronto/HackersNest/wiki/Step-By-Step-Tutorial#tiled-textures)
+- [Structure](https://github.com/UbiTO-Campus/HackersNest/wiki/Step-By-Step-Tutorial/#ubigame-structure)
+- [First Entity](https://github.com/UbiTO-Campus/HackersNest/wiki/Step-By-Step-Tutorial#first-entity)
+- [First component](https://github.com/UbiTO-Campus/HackersNest/wiki/Step-By-Step-Tutorial#first-component)
+- [Input and movement](https://github.com/UbiTO-Campus/HackersNest/wiki/Step-By-Step-Tutorial#input-and-movement)
+- [Drawing Sprites](https://github.com/UbiTO-Campus/HackersNest/wiki/Step-By-Step-Tutorial#drawing-sprites)
+- [Tiled Textures](https://github.com/UbiTO-Campus/HackersNest/wiki/Step-By-Step-Tutorial#tiled-textures)
 
 ## UbiGame structure
 
@@ -19,16 +19,16 @@ The UbiGame project can be divided into:
 - **GameEngine**: A basic SFML library wrapper and some utility tools to start out quickly. You are more than welcome to modify that part as needed, it only supports basic functionality.
 - **Game**: Where the game logic happens. The game's entry point is in GameBoard class.
 
-The best place to start to look for game logic would be the [GameBoard](https://github.com/UbisoftToronto/HackersNest/blob/3eb07853963049a1cecb840e1bc7cb48c4813a35/UbiGame_Blank/Source/Game/GameBoard.cpp#L8):
+The best place to start to look for game logic would be the [GameBoard](https://github.com/UbiTO-Campus/HackersNest/blob/main/UbiGame_Blank/Source/Game/GameBoard.cpp#L8):
 
 ## First Entity
 
-The UbiGame is based on an Entity system. This means that everything that is shown, manipulated or moved will be called an [Entity](https://github.com/UbisoftToronto/HackersNest/blob/main/UbiGame_Blank/Source/GameEngine/EntitySystem/Entity.h).
+The UbiGame is based on an Entity system. This means that everything that is shown, manipulated or moved will be called an [Entity](https://github.com/UbiTO-Campus/HackersNest/blob/main/UbiGame_Blank/Source/GameEngine/EntitySystem/Entity.h).
 
 An Entity does not really do much:
 - It has a position/size/rotation -> therefore it exists in *Game World*.
 - It is *Updated* every frame, so every time a game logic frame ends, the entity will have it’s Update() function called.
-- Entity also has [Components](https://github.com/UbisoftToronto/HackersNest/wiki/Step-By-Step-Tutorial#first-component).
+- Entity also has [Components](https://github.com/UbiTO-Campus/HackersNest/wiki/Step-By-Step-Tutorial#first-component).
 
 So let’s start off by creating our Player entity. In GameBoard.cpp we add a new function and a new member *m_player*:
 
@@ -65,11 +65,11 @@ Inside that function the actual player entity is created and added to the main e
 
 ## First component
 
-At this point, if we run the app nothing will happen. We first need to tell our engine to **draw** the player. To do that, we’re going to use a [component](https://github.com/UbisoftToronto/HackersNest/blob/main/UbiGame_Blank/Source/GameEngine/EntitySystem/Component.h).
+At this point, if we run the app nothing will happen. We first need to tell our engine to **draw** the player. To do that, we’re going to use a [component](https://github.com/UbiTO-Campus/HackersNest/blob/main/UbiGame_Blank/Source/GameEngine/EntitySystem/Component.h).
 
 **Components** are what we equip the entity with, in order to give it functionality. A set of components ultimately controls what an entity can do.
 
-In order to get our entity to be drawn on the screen we will use the [RenderComponent](https://github.com/UbisoftToronto/HackersNest/blob/main/UbiGame_Blank/Source/GameEngine/EntitySystem/Components/RenderComponent.h) and attach it to our player entity. Some basic components are ready to be used in the [GameEngine/EntitySystem/Components folder](https://github.com/UbisoftToronto/HackersNest/blob/main/UbiGame_Blank/Source/GameEngine/EntitySystem/Components). 
+In order to get our entity to be drawn on the screen we will use the [RenderComponent](https://github.com/UbiTO-Campus/HackersNest/blob/main/UbiGame_Blank/Source/GameEngine/EntitySystem/Components/RenderComponent.h) and attach it to our player entity. Some basic components are ready to be used in the [GameEngine/EntitySystem/Components folder](https://github.com/UbiTO-Campus/HackersNest/blob/main/UbiGame_Blank/Source/GameEngine/EntitySystem/Components). 
 
 ```
 void GameBoard::CreatePlayer()
@@ -84,11 +84,11 @@ void GameBoard::CreatePlayer()
 }
 ```
 
-![Img91](https://raw.githubusercontent.com/wiki/UbisoftToronto/HackersNest/Resources/image91.png)
+![Img91](https://raw.githubusercontent.com/wiki/UbiTO-Campus/HackersNest/Resources/image91.png)
 
 ### How does it work?
 
-The [render function](https://github.com/UbisoftToronto/HackersNest/blob/3eb07853963049a1cecb840e1bc7cb48c4813a35/UbiGame_Blank/Source/GameEngine/EntitySystem/Components/RenderComponent.cpp#L30) is called every frame, in which it grabs the entity position and size, and draws a rectangle with **m_fillColor** (which can be set by `void SetFillColor(sf::Color fill) { m_fillColor = fill; }`). The render target provided as the function parameter is pointing to window, which in reality means - draw on the active window.
+The [render function](https://github.com/UbisoftToronto/UbiTO-Campus/blob/main/UbiGame_Blank/Source/GameEngine/EntitySystem/Components/RenderComponent.cpp#L30) is called every frame, in which it grabs the entity position and size, and draws a rectangle with **m_fillColor** (which can be set by `void SetFillColor(sf::Color fill) { m_fillColor = fill; }`). The render target provided as the function parameter is pointing to window, which in reality means - draw on the active window.
 
 ```
 void GameBoard::CreatePlayer()
@@ -105,7 +105,7 @@ void GameBoard::CreatePlayer()
 }
 ```
 
-![Img28](https://raw.githubusercontent.com/wiki/UbisoftToronto/HackersNest/Resources/image28.png)
+![Img28](https://raw.githubusercontent.com/wiki/UbiTO-Campus/HackersNest/Resources/image28.png)
 
 ## Input and Movement
 
@@ -205,15 +205,15 @@ void GameBoard::CreatePlayer()
 
 ## Drawing Sprites
 
-If we want to have something more artistic than a plain color square, UbiGame supports sprite rendering. The [SpriteRenderComponent](https://github.com/UbisoftToronto/HackersNest/blob/main/UbiGame_Blank/Source/GameEngine/EntitySystem/Components/SpriteRenderComponent.h) has the basics to start using sprites in our game.
+If we want to have something more artistic than a plain color square, UbiGame supports sprite rendering. The [SpriteRenderComponent](https://github.com/UbiTO-Campus/HackersNest/blob/main/UbiGame_Blank/Source/GameEngine/EntitySystem/Components/SpriteRenderComponent.h) has the basics to start using sprites in our game.
 
-Note that this component extends the [RenderComponent](https://github.com/UbisoftToronto/HackersNest/blob/main/UbiGame_Blank/Source/GameEngine/EntitySystem/Components/RenderComponent.h). The main new functionality is the method `void SetTexture(eTexture::type texture)`. This method needs a `eTexture::type`. This type is defined in [TextureManager.h](https://github.com/UbisoftToronto/HackersNest/blob/main/UbiGame_Blank/Source/GameEngine/Util/TextureManager.h).
+Note that this component extends the [RenderComponent](https://github.com/UbiTO-Campus/HackersNest/blob/main/UbiGame_Blank/Source/GameEngine/EntitySystem/Components/RenderComponent.h). The main new functionality is the method `void SetTexture(eTexture::type texture)`. This method needs a `eTexture::type`. This type is defined in [TextureManager.h](https://github.com/UbiTO-Campus/HackersNest/blob/main/UbiGame_Blank/Source/GameEngine/Util/TextureManager.h).
 
-First we will place an image in the [Resources Folder](https://github.com/UbisoftToronto/HackersNest/tree/main/UbiGame_Blank/Resources). For this example we are placing a **Player.png**.
+First we will place an image in the [Resources Folder](https://github.com/UbiTO-Campus/HackersNest/tree/main/UbiGame_Blank/Resources). For this example we are placing a **Player.png**.
 
-![Img118](https://raw.githubusercontent.com/wiki/UbisoftToronto/HackersNest/Resources/image118.png)
+![Img118](https://raw.githubusercontent.com/wiki/UbiTO-Campus/HackersNest/Resources/image118.png)
 
-Next, we will update the following code in [TextureManager.h](https://github.com/UbisoftToronto/HackersNest/blob/main/UbiGame_Blank/Source/GameEngine/Util/TextureManager.h) in order to let the Texture Manager know where to find it. 
+Next, we will update the following code in [TextureManager.h](https://github.com/UbiTO-Campus/HackersNest/blob/main/UbiGame_Blank/Source/GameEngine/Util/TextureManager.h) in order to let the Texture Manager know where to find it. 
 
 ```
 namespace eTexture
@@ -262,11 +262,11 @@ void GameBoard::CreatePlayer()
 }
 ```
 
-![Img99](https://raw.githubusercontent.com/wiki/UbisoftToronto/HackersNest/Resources/image99.gif)
+![Img99](https://raw.githubusercontent.com/wiki/UbiTO-Campus/HackersNest/Resources/image99.gif)
 
 The red square in the background is happening because the SpriteRenderComponent is still calling it’s basic RenderComponent::Render() function which drew our square in the last example. We can just set the fill color to **transparent** (`render->SetFillColor(sf::Color::Transparent);`) in order to make the rectangle disappear. 
 
-![Img80](https://raw.githubusercontent.com/wiki/UbisoftToronto/HackersNest/Resources/image80.png)
+![Img80](https://raw.githubusercontent.com/wiki/UbiTO-Campus/HackersNest/Resources/image80.png)
 
 ## Tiled textures
 
@@ -274,13 +274,13 @@ It is a good practice to try to avoid having lots of separate texture files for 
 
 Let’s update our **player.png** texture, to contain 3 tiles:
 
-![Img78](https://raw.githubusercontent.com/wiki/UbisoftToronto/HackersNest/Resources/image78.png)
+![Img78](https://raw.githubusercontent.com/wiki/UbiTO-Campus/HackersNest/Resources/image78.png)
 
 By default the *SpriteRenderComponent* tries to **fit** the texture inside the specified entity size, for our example this leads to a squished image. 
 
-![Img10](https://raw.githubusercontent.com/wiki/UbisoftToronto/HackersNest/Resources/image10.png)
+![Img10](https://raw.githubusercontent.com/wiki/UbiTO-Campus/HackersNest/Resources/image10.png)
 
-In order to go back to what we had before, we need to provide additional texture information. First we will add to the [TextureManager.cpp](https://github.com/UbisoftToronto/HackersNest/blob/321a4018d1a8e59ff4eaab84c980cc038281df53/UbiGame_Blank/Source/GameEngine/Util/TextureManager.cpp#L48) the tile size for our texture.
+In order to go back to what we had before, we need to provide additional texture information. First we will add to the [TextureManager.cpp](https://github.com/UbiTO-Campus/HackersNest/blob/main/UbiGame_Blank/Source/GameEngine/Util/TextureManager.cpp#L48) the tile size for our texture.
 
 ```
 
@@ -300,7 +300,7 @@ namespace TextureHelper
 
 ```
 
-![Img112](https://raw.githubusercontent.com/wiki/UbisoftToronto/HackersNest/Resources/image112.png)
+![Img112](https://raw.githubusercontent.com/wiki/UbiTO-Campus/HackersNest/Resources/image112.png)
 
 Now we can define which tile we want to use in the *SpriteRenderComponent* using the method `void SpriteRenderComponent::SetTileIndex(sf::Vector2i vect)`. The input of this function is the **index** of our tile in a 2d grid. 
 
@@ -327,7 +327,7 @@ void PlayerMovementComponent::Update()
 
 This code snippet will do what we intended but if we hold the *F* key we will be changing the tile every frame.
 
-![Img85](https://raw.githubusercontent.com/wiki/UbisoftToronto/HackersNest/Resources/image85.gif)
+![Img85](https://raw.githubusercontent.com/wiki/UbiTO-Campus/HackersNest/Resources/image85.gif)
 
 In order to have a better behavior, we can update the code to perform the tile increment only on key **release**. 
 
@@ -356,7 +356,7 @@ void PlayerMovementComponent::Update()
 }
 ```
 
-![Img117](https://raw.githubusercontent.com/wiki/UbisoftToronto/HackersNest/Resources/image117.gif)
+![Img117](https://raw.githubusercontent.com/wiki/UbiTO-Campus/HackersNest/Resources/image117.gif)
 
 ----------
 
