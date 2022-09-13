@@ -28,7 +28,7 @@ The process is the following:
 > :warning: If you are running from Terminal, permission must be granted to Terminal to consume keyboard input when not in focus.
 
 ### MacOS Catalina and newer
-Keyboard input won't work without first granting input monitoring permissions.
+Keyboard input won't work without first granting input monitoring permissions to the app.
 Perform the following steps to fix it:
 - Open Settings
 - Go to Security & Privacy
