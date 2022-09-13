@@ -44,4 +44,4 @@ To force a build for x86, run ```make``` like this:
 ```arch -x86_64 make```
 
 You can then run the build as any other regular executable.  
-The game will be automatically run using Rosetta 2 emulation.
+The game will automatically be run using Rosetta 2 emulation.
