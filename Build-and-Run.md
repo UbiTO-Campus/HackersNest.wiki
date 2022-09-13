@@ -28,17 +28,17 @@ The process is the following:
 > :warning: If you are running from Terminal, permission must be granted to Terminal to consume keyboard input when not in focus.
 
 ### MacOS Catalina and newer
-Keyboard input won't work without first granting input monitoring permissions to the app.
+Keyboard input won't work without first granting input monitoring permissions to the app.  
 Perform the following steps to fix it:
-- Open Settings
-- Go to Security & Privacy
-- Select **Input and Monitoring** on the left scrolling pane
-- On the list of apps on the right, make sure **Terminal** is checked
-- Restart the Terminal app if it was already running
+- Open ***Settings***
+- Go to ***Security & Privacy***
+- Select ***Input and Monitoring*** on the left scrolling pane
+- On the list of apps on the right, make sure ***Terminal*** is checked
+- Restart the ***Terminal*** app if it was already running
 - Keyboard input should now be functional 
 
 ### Apple Silicon Macs
-The included SFML library does not support ARM build targets. The solution is to build for x86 instead.
+The included SFML library does not support ARM build targets. The solution is to build for x86 instead.  
 To force a build for x86, run ```make``` like this:
 
 ```arch -x86_64 make```
