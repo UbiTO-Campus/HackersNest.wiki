@@ -30,11 +30,11 @@ The process is the following:
 ### MacOS Catalina and newer
 Keyboard input won't work without first granting input monitoring permissions to the app.  
 Perform the following steps to fix it:
-- Open ***Settings***
-- Go to ***Security & Privacy***
-- Select ***Input and Monitoring*** on the left scrolling pane
-- On the list of apps on the right, make sure ***Terminal*** is checked
-- Restart the ***Terminal*** app if it was already running
+- Open _Settings_
+- Go to _Security & Privacy_
+- Select _Input and Monitoring_ on the left scrolling pane
+- On the list of apps on the right, make sure _Terminal_ is checked
+- Restart the _Terminal_ app if it was already running
 - Keyboard input should now be functional 
 
 ### Apple Silicon Macs
@@ -45,3 +45,16 @@ To force a build for x86, run ```make``` like this:
 
 You can then run the build as any other regular executable.  
 The game will automatically be run using Rosetta 2 emulation.
+
+**Bypassing Codesign**  
+
+Apple Silicon Macs requires signed code for running executables. This also includes any dynamic link libraries the application may need to load.  
+
+To bypass this requirement, follow these steps:  
+ 
+- Open _Terminal_ and run this command to enable developer-mode terminal:  
+ `spctl developer-mode enable-terminal`
+- Go to System Preferences > Security & Privacy > Privacy and find _Developer Tools_ on the left scrolling pane
+- Tick the checkbox next to _Terminal_
+
+More detailed instructions can be found in this link:  https://wiki.lazarus.freepascal.org/Code_Signing_for_macOS 
